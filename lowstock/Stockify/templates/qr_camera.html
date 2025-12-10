@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Scanner</title>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode/html5-qrcode.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Add a background image */
+    body {
+      background-image: url('https://example.com/your-background-image.jpg'); /* Change the URL to your image */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .btn-action {
+      background-color: #4CAF50;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 5px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-action:hover {
+      background-color: #45a049;
+      transform: translateY(-2px);
+    }
+
+    .btn-decrease {
+      background-color: #f44336;
+    }
+
+    .btn-decrease:hover {
+      background-color: #e53935;
+      transform: translateY(-2px);
+    }
+
+    .btn-remove {
+      background-color: #ff9800;
+    }
+
+    .btn-remove:hover {
+      background-color: #fb8c00;
+      transform: translateY(-2px);
+    }
+
+    .product-list-item {
+      transition: all 0.3s ease;
+    }
+
+    .product-list-item:hover {
+      background-color: #f3f4f6;
+    }
+
+    .quantity-display {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .product-details {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .product-details span {
+      display: block;
+      margin: 2px 0;
+    }
+
+    .product-image {
+      max-width: 100%;
+      max-height: 150px;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+  <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-md text-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">QR Code Scanner</h1>
+    <p class="text-gray-600 mb-6">Scan QR codes to add products to your cart.</p>
+
+    <div id="qr-reader" class="w-full border-2 rounded-md p-4"></div>
+
+    <div id="qr-reader-results" class="mt-6 p-4 border rounded-md bg-gray-50 text-gray-700">
+      <strong class="block text-lg font-semibold mb-2">Scanned Products:</strong>
+      <ul id="product-list" class="space-y-3">
+        <!-- Product details will be added here -->
+      </ul>
+    </div>
+
+    <div class="mt-6 flex justify-between gap-4">
+      <button id="done-btn" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-md w-full">Done</button>
+      <button id="switch-camera" class="bg-gray-600 hover:bg-gray-500 text-white px-6 py-3 rounded-md w-full">Switch Camera</button>
+    </div>
+
+    <button id="back-btn" class="mt-4 bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-md w-full">Back</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="popup-modal" class="fixed inset-0 hidden bg-gray-800 bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-lg p-6 w-96">
+      <h2 id="modal-title" class="text-2xl font-bold text-gray-800 mb-4">Message</h2>
+      <p id="modal-message" class="text-gray-600 mb-6">This is a popup message.</p>
+      <button id="close-modal" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md w-full">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const qrReader = new Html5Qrcode("qr-reader");
+      const productList = document.getElementById("product-list");
+      const doneBtn = document.getElementById("done-btn");
+      const switchCameraBtn = document.getElementById("switch-camera");
+      const backBtn = document.getElementById("back-btn");
+      const modal = document.getElementById("popup-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalMessage = document.getElementById("modal-message");
+      const closeModal = document.getElementById("close-modal");
+      let scannedProducts = [];
+      let facingMode = "environment";  // Default to back camera
+    
+      function toggleCamera() {
+          facingMode = (facingMode === "environment") ? "user" : "environment"; // Toggle between front and back camera
+          qrReader.stop().then(() => {
+              qrReader.start({ facingMode: facingMode }, {
+                  fps: 10,
+                  qrbox: { width: 250, height: 250 }
+              }, onScanSuccess, onScanFailure);
+          }).catch(err => {
+              showModal("Error", "Error switching camera. Please try again.");
+              console.error("Error switching camera:", err);
+          });
+      }
+    
+      switchCameraBtn.addEventListener('click', toggleCamera);
+    
+      function onScanSuccess(decodedText, decodedResult) {
+          const regex = /Product Id: (\d+)/;
+          const match = decodedText.match(regex);
+    
+          if (match) {
+              const productId = match[1];
+    
+              // Check if the product has already been scanned
+              if (scannedProducts.some(product => product.productId === productId)) {
+                  showModal("Product Already Scanned", `Product  ${product_name} has already been added.`);
+                  return;
+              }
+    
+              // Fetch product details from the server
+              fetch(`/get_product_details/${productId}/`)
+                  .then(response => response.json())
+                  .then(data => {
+                      if (data.success) {
+                          const product = data.product;
+                          const productDetails = `
+                              <div class="flex justify-between items-center">
+                                  <span>Product ID: ${productId}</span>
+                                  <span class="quantity-display">Quantity: <span class="quantity">1</span></span>
+                              </div>
+                              <p class="mt-2 text-gray-600">Name: ${product.product_name}</p>
+                              <p class="product-details">Price: ₹${product.price}</p>
+                              <p class="product-details">Category: ${product.category}</p>
+                              <p class="product-details">Description: ${product.description}</p>
+                              <img class="product-image" src="${product.image}" alt="${product.product_name}">
+                              <div class="mt-2 flex justify-end gap-2">
+                                  <button class="btn-action increase">+</button>
+                                  <button class="btn-action btn-decrease decrease">-</button>
+                                  <button class="btn-action btn-remove remove">Remove</button>
+                              </div>
+                          `;
+                          const listItem = document.createElement('li');
+                          listItem.classList.add('product-list-item', 'p-4', 'bg-white', 'border', 'rounded', 'shadow-sm');
+                          listItem.innerHTML = productDetails;
+                          productList.appendChild(listItem);
+    
+                          listItem.querySelector('.increase').addEventListener('click', function () {
+                              scannedProducts = scannedProducts.map(product => {
+                                  if (product.productId === productId) {
+                                      product.quantity += 1;
+                                      listItem.querySelector('.quantity').textContent = product.quantity;
+                                  }
+                                  return product;
+                              });
+                          });
+    
+                          listItem.querySelector('.decrease').addEventListener('click', function () {
+                              scannedProducts = scannedProducts.map(product => {
+                                  if (product.productId === productId && product.quantity > 1) {
+                                      product.quantity -= 1;
+                                      listItem.querySelector('.quantity').textContent = product.quantity;
+                                  }
+                                  return product;
+                              });
+                          });
+    
+                          listItem.querySelector('.remove').addEventListener('click', function () {
+                              confirmRemove(productId, listItem);
+                          });
+    
+                          scannedProducts.push({ productId: productId, quantity: 1 });
+                      } else {
+                          showModal("Product Not Found", `Product with ID ${productId} not found.`);
+                      }
+                  })
+                  .catch(error => {
+                      console.error("Error fetching product details:", error);
+                      showModal("Error", "An error occurred while fetching product details.");
+                  });
+          } else {
+              showModal("Invalid QR Code", "The scanned QR code is not valid.");
+          }
+      }
+    
+      function onScanFailure(error) {
+          console.warn(`QR scan error: ${error}`);
+      }
+    
+      function showModal(title, message) {
+          modalTitle.textContent = title;
+          modalMessage.textContent = message;
+          modal.classList.remove("hidden");
+      }
+    
+      closeModal.addEventListener("click", () => {
+          modal.classList.add("hidden");
+      });
+    
+      function confirmRemove(productId, listItem) {
+          showModal("Remove Product", `Are you sure you want to remove Product ID: ${productId}?`);
+          const closeConfirm = document.createElement('button');
+          closeConfirm.classList.add('bg-red-600', 'hover:bg-red-500', 'text-white', 'px-4', 'py-2', 'rounded-md', 'w-full');
+          closeConfirm.textContent = "Remove";
+          closeConfirm.addEventListener('click', () => {
+              scannedProducts = scannedProducts.filter(product => product.productId !== productId);
+              listItem.remove();
+              modal.classList.add("hidden");
+          });
+          modal.appendChild(closeConfirm);
+      }
+    
+      qrReader.start(
+          { facingMode: "environment" },
+          {
+              fps: 10,
+              qrbox: { width: 250, height: 250 },
+          },
+          onScanSuccess,
+          onScanFailure
+      ).catch(err => {
+          showModal("Error", "Failed to start QR reader. Please try again.");
+          console.error('Failed to start QR reader:', err);
+      });
+    
+      doneBtn.addEventListener('click', function () {
+          if (scannedProducts.length === 0) {
+              showModal("No Products", "No products scanned. Please scan a product to proceed.");
+              return;
+          }
+    
+          // Send scanned product IDs and quantities to the server
+          fetch('/add_to_cart/', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ products: scannedProducts }),
+          })
+              .then(response => response.json())
+              .then(data => {
+                  if (data.success) {
+                      showModal("Success", "Products added to your cart successfully!");
+                      qrReader.stop(); // Stop the QR reader
+                      setTimeout(() => window.location.href = '/cust_main/', 2000);
+                  } else {
+                      showModal("Failure", `Failed to add products to the cart: ${data.message}`);
+                  }
+              })
+              .catch(error => {
+                  console.error('Error adding products to cart:', error);
+                  showModal("Error", "An error occurred. Please try again.");
+              });
+      });
+    
+      backBtn.addEventListener('click', function () {
+          showModal("Confirm Back", "Are you sure you want to go back?");
+          const closeConfirm = document.createElement('button');
+          closeConfirm.classList.add('bg-blue-600', 'hover:bg-blue-500', 'text-white', 'px-4', 'py-2', 'rounded-md', 'w-full');
+          closeConfirm.textContent = "OK";
+          closeConfirm.addEventListener('click', () => {
+              window.history.back();
+              modal.classList.add("hidden");
+          });
+          modal.appendChild(closeConfirm);
+      });
+  });  
+  
+  </script>  
+</body>
+</html>

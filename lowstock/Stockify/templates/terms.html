@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stockify | Terms and Conditions</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'asset/images/logos/logo2.png' %}" />
+
+</head>
+<body>
+    <div class="page-header">
+        <!--=============== Navbar ===============-->
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <!-- Navbar Brand -->
+                <a href="/cust_main/" class="navbar-brand">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('{% static 'assets/img/bg-header.jpg' %}');">
+                <div class="container">
+                    <h1 class="pt-5">
+                        Terms and Conditions
+                    </h1>
+                    <p class="lead">
+                        Please read these Terms and Conditions carefully before using Stockify.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <section id="terms">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>Introduction</h2>
+                        <p>Welcome to Stockify. These Terms and Conditions outline the rules and regulations for the use of Stockify's website and services. By accessing or using our services, you agree to comply with and be bound by these terms. If you do not agree with any part of these terms, you must not use our services.</p>
+
+                        <h4>1. User Registration</h4>
+                        <p>To access certain features of Stockify, customers must log in with their name and phone number. You agree to provide accurate and up-to-date information during registration and to notify us of any changes to your details.</p>
+
+                        <h4>2. Use of Services</h4>
+                        <p>You may use Stockify solely for personal and non-commercial purposes, including browsing available products and making in-store purchases. Any other use of the services, including commercial purposes, is prohibited without prior written consent from Stockify.</p>
+
+                        <h4>3. In-Store Purchases</h4>
+                        <p>Stockify allows customers to access product information and make in-store purchases only. There is no online purchasing or delivery service through Stockify. All transactions must be completed in the physical store.</p>
+
+                        <h4>4. Privacy and Data Security</h4>
+                        <p>We take your privacy seriously and will not collect more personal information than necessary. We require only your name and phone number for customer login. By using Stockify, you consent to the collection and use of this information as per our privacy policy.</p>
+
+                        <h4>5. Modifications to Terms</h4>
+                        <p>Stockify reserves the right to update or modify these Terms and Conditions at any time. Any changes will be posted on this page with the updated date. Your continued use of the services after any changes are made will constitute your acceptance of the revised terms.</p>
+
+                        <h4>6. Limitation of Liability</h4>
+                        <p>Stockify shall not be held liable for any direct, indirect, incidental, special, or consequential damages arising from the use or inability to use the services, including but not limited to any loss of data or profits.</p>
+
+                        <h4>7. Contact Us</h4>
+                        <p>If you have any questions about these Terms and Conditions, please contact us through our <a href="{% url 'contact' %}">Contact Page</a> or email us at <a href="mailto:support@stockify.com">support@stockify.com</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About Stockify</h5>
+                    <p>Stockify is an intelligent inventory management system designed to optimize stock levels, reduce wastage, and provide businesses with real-time insights into their inventory. It's easy to use and built to enhance the customer shopping experience.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <ul>
+                        <li><a href="/cust_about/">About</a></li>
+                        <li><a href="/how/">How it works</a></li>
+                        <li><a href="/contact/">Contact Us</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="/terms/">Terms</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="tel:+620892738334"><i class="fa fa-phone"></i> 0800-123-456</a></li>
+                        <li><a href="mailto:support@stockify.com"><i class="fa fa-envelope"></i> support@stockify.com</a></li>
+                    </ul>
+                    <h5>Follow Us</h5>
+                    <ul class="social">
+                        <li><a href="https://facebook.com/stockify" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://instagram.com/stockify" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="https://youtube.com/stockify" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>

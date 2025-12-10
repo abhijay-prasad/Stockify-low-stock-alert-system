@@ -1,0 +1,298 @@
+{% extends 'staff_dash.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stockify | Product List</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets/img/logo/logo2.png' %}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <style>
+        .btn-action {
+            margin-right: 5px;
+        }
+
+        .modal-body img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Hover zoom effect for images */
+        .table img {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .table img:hover {
+            transform: scale(1.2);
+            z-index: 1;
+        }
+
+        .pagination {
+            justify-content: center;
+        }
+        .copyright {
+            text-align: center; /* or left/right as desired */
+            margin: 20px 0; /* Optional: Adds spacing above and below the text */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="page-header">
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <br>
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center mb-4">Product List</h1>
+
+        <!-- Filter Form -->
+        <div class="mb-4">
+            <form method="GET" action="">
+                <div class="form-row">
+                    <!-- Category Filter -->
+                    <div class="col-md-3 mb-3">
+                        <select class="form-control" name="category" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            {% for category in categories %}
+                                <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Product Name Search -->
+                    <div class="col-md-3 mb-3">
+                        <input type="text" class="form-control" name="product_name" placeholder="Search Product" value="{{ product_name }}">
+                    </div>
+
+                    <!-- Price Range Filters -->
+                    <div class="col-md-2 mb-3">
+                        <input type="number" class="form-control" name="min_price" placeholder="Min Price" value="{{ min_price }}">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <input type="number" class="form-control" name="max_price" placeholder="Max Price" value="{{ max_price }}">
+                    </div>
+
+                    <!-- Date Range Filters -->
+                    <div class="col-md-2 mb-3">
+                        <input type="date" class="form-control" name="start_date" value="{{ start_date }}" placeholder="Start Date">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <input type="date" class="form-control" name="end_date" value="{{ end_date }}" placeholder="End Date">
+                    </div>
+
+                    <!-- Stock Status Filter -->
+                    <div class="col-md-3 mb-3">
+                        <select class="form-control" name="stock_status">
+                            <option value="">All Stock Levels</option>
+                            <option value="low" {% if stock_status == "low" %}selected{% endif %}>Low Stock</option>
+                            <option value="in_stock" {% if stock_status == "in_stock" %}selected{% endif %}>In Stock</option>
+                            <option value="out_of_stock" {% if stock_status == "out_of_stock" %}selected{% endif %}>Out of Stock</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By Filter -->
+                    <div class="col-md-3 mb-3">
+                        <select class="form-control" name="sort_by">
+                            <option value="">Sort By</option>
+                            <option value="price_asc" {% if sort_by == "price_asc" %}selected{% endif %}>Price: Low to High</option>
+                            <option value="price_desc" {% if sort_by == "price_desc" %}selected{% endif %}>Price: High to Low</option>
+                            <option value="date_newest" {% if sort_by == "date_newest" %}selected{% endif %}>Newest</option>
+                            <option value="date_oldest" {% if sort_by == "date_oldest" %}selected{% endif %}>Oldest</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Submit and Reset -->
+                    <div class="col-md-1 mb-3">
+                        <button type="submit" class="btn btn-primary w-100">Filter</button>
+                    </div>
+                    <div class="col-md-1 mb-3">
+                        <a href="{% url 'product_view' %}" class="btn btn-secondary w-100">Reset</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Pagination and Add Product Button -->
+        <div class="d-flex justify-content-between mb-4">
+            <!-- Pagination -->
+            <div class="pagination">
+                <ul class="pagination">
+                    {% if products.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ products.previous_page_number }}&{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+            
+                    {% for num in products.paginator.page_range %}
+                        {% if products.number == num %}
+                            <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}&{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+            
+                    {% if products.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ products.next_page_number }}&{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- Add Product Button -->
+            <div>
+                <a href="/product_add/" class="btn btn-success">Add Product</a>
+            </div>
+        </div>
+
+        <!-- Product Table -->
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Product Image</th>
+                    <th>Product Name</th>
+                    <th>Stock</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                    <th>Expire Date</th>
+                    <th>QR Code</th>
+                    <th>Low Stock Threshold</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr {% if product.stock < product.low_stock_threshold %}class="table-warning"{% endif %}>
+                        <td>
+                            {% if product.product_image %}
+                                <img src="{{ product.product_image.url }}" class="img-fluid" alt="Product Image" style="height: 100px; object-fit: cover;">
+                            {% else %}
+                                <img src="{% static 'assets/img/products/default-product.jpg' %}" class="img-fluid" alt="Default Product Image" style="height: 100px; object-fit: cover;">
+                            {% endif %}
+                        </td>
+                        <td>{{ product.product_name }}</td>
+                        <td>
+                            {% if product.stock_unit == "kilograms" %}
+                                {{ product.stock }} kg
+                            {% else %}
+                                {{ product.stock }}
+                            {% endif %}
+                        </td>
+                        <td>{{ product.category }}</td>
+                        <td>₹{{ product.price }}</td>
+                        <td>{{ product.description }}</td>
+                        <td>{{ product.expire_date }}</td>
+                        <td>
+                            {% if product.qr_code %}
+                                <img src="{{ product.qr_code.url }}" class="img-fluid" alt="QR Code" style="height: 100px; object-fit: cover;" data-toggle="modal" data-target="#qrModal" data-src="{{ product.qr_code.url }}">
+                            {% else %}
+                                <p>No QR Code Available</p>
+                            {% endif %}
+                        </td>
+                        <td>{{ product.low_stock_threshold }}</td>
+                        <td>
+                            <a href="/product_edit/{{ product.id }}/" class="btn btn-primary">Edit</a>
+                            <a href="/delete_product/{{ product.id }}/"class="btn btn-danger delete-btn" data-name="{{ product.product_name }}" onclick="return confirmDelete(event, '{{ product.product_name }}');">Delete</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center">No products available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>                        
+        </table>
+
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal fade" id="qrModal" tabindex="-1" role="dialog" aria-labelledby="qrModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qrModalLabel">QR Code</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="" alt="QR Code" id="qrImage">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script>
+        $('#qrModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget);
+            var imageUrl = button.data('src');
+            var modal = $(this);
+            modal.find('#qrImage').attr('src', imageUrl);
+        });
+    </script>
+    <script>
+        function confirmDelete(event, productName) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Are you sure?',
+                text: `You are about to delete the product: "${productName}".`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Redirect to delete URL
+                    window.location.href = event.target.href;
+                }
+            });
+        }
+    </script>    
+</body>
+</html>
+{% endblock %}

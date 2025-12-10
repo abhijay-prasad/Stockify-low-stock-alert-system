@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill for {{ user.cust_name }} - {{ selected_date }}</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: #333;
+        }
+        .container {
+            width: 60%;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 20px;
+        }
+        .details {
+            margin-bottom: 15px;
+        }
+        .details p {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        .details span {
+            font-weight: bold;
+        }
+        .details .time {
+            font-size: 14px;
+            color: #555;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f1f1;
+            font-size: 14px;
+        }
+        td {
+            font-size: 14px;
+            color: #555;
+        }
+        .total {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 2px solid #ddd;
+        }
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Supermarket Bill</h1>
+            <p><strong>Store Name:</strong> Stockify Supermarket</p>
+            <p class="time"><strong>Date & Time:</strong> {{ selected_date }} {{ current_time }}</p> <!-- Display date and time -->
+        </div>
+
+        <!-- Customer Details Section -->
+        <div class="details">
+            <p><span>Customer Name:</span> {{ user.cust_name }}</p>
+            <p><span>Phone:</span> {{ user.phone }}</p>
+        </div>
+
+        <!-- Items Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Total Price (RS)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.product_name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>RS {{ item.total_price }}</td> <!-- Use Unicode for ₹ -->
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Total Section -->
+        <div class="total">
+            <p>Total Amount: RS {{ grand_total }}</p>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <p>&copy; 2025 Stockify Supermarket. All Rights Reserved.</p>
+            <p>Thank you for shopping with us! Visit us again: <br> <a href="#">www.stockify.com</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

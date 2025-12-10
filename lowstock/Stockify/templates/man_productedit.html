@@ -1,0 +1,81 @@
+{% extends 'manager_dash.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Stockify | Edit Product</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets/img/logo/logo2.png' %}" type="image/x-icon">
+</head>
+<body>
+<br>
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center mb-4">Edit Product</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="product_name">Product Name</label>
+                <input type="text" name="product_name" id="product_name" class="form-control" value="{{ manedit.product_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Stock</label>
+                <input type="text" name="stock" id="stock" class="form-control" value="{{ manedit.stock }}" required>
+            </div>
+
+            <!-- Stock Unit Selection -->
+            <div class="form-group">
+                <label for="stock_unit">Stock Unit</label>
+                <select name="stock_unit" id="stock_unit" class="form-control">
+                    <option value="quantity" {% if manedit.stock_unit == "quantity" %}selected{% endif %}>Quantity</option>
+                    <option value="kilograms" {% if manedit.stock_unit == "kilograms" %}selected{% endif %}>Kilograms</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" name="category" id="category" class="form-control" value="{{ manedit.category }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price (₹)</label>
+                <input type="number" name="price" id="price" class="form-control" value="{{ manedit.price }}" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" name="description" id="description" class="form-control" value="{{ manedit.description }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="expire_date">Expire Date</label>
+                <input type="date" name="expire_date" id="expire_date" class="form-control" value="{{ manedit.expire_date|date:'Y-m-d' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="low_stock_threshold">Low Stock Threshold</label>
+                <input type="number" name="low_stock_threshold" id="low_stock_threshold" class="form-control" value="{{ manedit.low_stock_threshold }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="product_image">Product Image</label>
+                <input type="file" name="product_image" id="product_image" class="form-control-file">
+                <p class="mt-2">Current Image:</p>
+                <img src="{{ manedit.product_image.url }}" class="img-fluid" style="height: 100px; object-fit: cover;" alt="Current Image">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Product</button>
+            <a href="/man_productview/" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+{% endblock %}

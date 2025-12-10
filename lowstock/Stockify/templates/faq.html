@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stockify | FAQ</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'asset/images/logos/logo2.png' %}" />
+
+</head>
+<body>
+    <div class="page-header">
+        <!--=============== Navbar ===============-->
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <!-- Navbar Brand -->
+                <a href="/cust_main/" class="navbar-brand">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('{% static 'assets/img/bg-header.jpg' %}');">
+                <div class="container">
+                    <h1 class="pt-5">
+                        FAQ - For Customers
+                    </h1>
+                    <p class="lead">
+                        Frequently Asked Questions for Customers.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <section id="faq">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <p><strong>1. What is Stockify?</strong></p>
+                        <p>Stockify is an advanced inventory management system that helps businesses track their stock, expiry dates, and provide low-stock alerts. The system aims to provide customers with a seamless shopping experience by allowing them to easily access available products in-store.</p>
+        
+                        <p><strong>2. How do I log in as a customer?</strong></p>
+                        <p>To log in as a customer, you need to provide only your name and phone number. There is no need for any personal information or lengthy registration. This simple process gives you quick access to the store's products.</p>
+        
+                        <p><strong>3. Is there a customer dashboard?</strong></p>
+                        <p>Currently, Stockify does not have a separate customer dashboard. Customers only need to log in with their name and phone number to access the store and make purchases directly in-store.</p>
+        
+                        <p><strong>4. Can I purchase products online?</strong></p>
+                        <p>No, Stockify is designed for in-store purchases only. Customers can log in to check available products and visit the store to buy items in person.</p>
+        
+                        <p><strong>5. How do I buy products in-store?</strong></p>
+                        <p>Once you log in with your name and phone number, you can browse the available products in-store. You can also use QR codes to quickly view product details while shopping. To make a purchase, simply visit the store and complete your transaction with a cashier.</p>
+        
+                        <p><strong>6. How do I track my orders?</strong></p>
+                        <p>Stockify does not include order tracking for online orders. However, if you purchase items in-store, you will receive a receipt and can contact the store directly if you have any concerns about your purchase.</p>
+        
+                        <p><strong>7. How do I receive delivery updates?</strong></p>
+                        <p>As Stockify is not an online purchasing platform, there are no delivery updates. You can only purchase products directly from the store, and no delivery is available through Stockify.</p>
+        
+                        <p><strong>8. How do I contact customer support?</strong></p>
+                        <p>If you need assistance, you can reach our support team through the <a href="{% url 'contact' %}">contact page</a> on our website. Alternatively, you can email us at <a href="mailto:stockify404@gmail.com">support@stockify.com</a> or call us at 8137875575.</p>
+        
+                        <p><strong>9. Is my personal information secure?</strong></p>
+                        <p>Stockify only requires your name and phone number for login, ensuring minimal personal information is shared. We prioritize your privacy and use secure methods to protect your data.</p>
+        
+                        <p><strong>10. Is Stockify available on mobile devices?</strong></p>
+                        <p>Yes! Stockify is mobile-friendly and can be accessed from any smartphone or tablet. Just visit the website and enjoy a seamless in-store shopping experience, even while on the go!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About Stockify</h5>
+                    <p>Stockify is an intelligent inventory management system designed to optimize stock levels, reduce wastage, and provide businesses with real-time insights into their inventory. It's easy to use and built to enhance the customer shopping experience.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <ul>
+                        <li><a href="/cust_about/">About</a></li>
+                        <li><a href="/how/">How it works</a></li>
+                        <li><a href="/contact/">Contact Us</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="/terms/">Terms</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="tel:+8137875575"><i class="fa fa-phone"></i> 8137875575</a></li>
+                        <li><a href="mailto:stockify404@gmail.com"><i class="fa fa-envelope"></i> support@stockify.com</a></li>
+                    </ul>
+                    <h5>Follow Us</h5>
+                    <ul class="social">
+                        <li>
+                            <a href="https://www.instagram.com/seethal_.___?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/arj.un_n/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_shabeeb_tk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>

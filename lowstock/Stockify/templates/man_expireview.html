@@ -1,0 +1,143 @@
+{% extends 'manager_dash.html' %}
+
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Stockify | Expiring Products</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets/img/logo/logo2.png' %}" type="image/x-icon">
+
+    <style>
+        .btn-action {
+            margin-right: 5px;
+        }
+        .modal-body img {
+            max-width: 100%;
+            height: auto;
+        }
+        /* Hover zoom effect for images */
+        .table img {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .table img:hover {
+            transform: scale(1.2);
+            z-index: 1;
+        }
+        /* Custom Confirmation Modal */
+        .modal-content {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .modal-header {
+            background-color: #f44336;
+            color: white;
+        }
+        .modal-footer button {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <br>
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center mb-4">Expiring Products</h1>
+
+        <p class="text-center mb-4">Products expiring between <strong>{{ today }}</strong> and <strong>{{ threshold_date }}</strong>.</p>
+
+        {% if expiring_products %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Expiry Date</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for manview in expiring_products %}
+                <tr>
+                    <td>{{ manview.product_name }}</td>
+                    <td>{{ manview.category }}</td>
+                    <td>{{ manview.expire_date }}</td>
+                    <td>{{ manview.stock }}</td>
+                    <td>
+                        <a href="/man_productedit/{{ manview.id }}/" class="btn btn-primary">Edit</a>
+                        <!-- Trigger the Delete Confirmation Modal -->
+                        <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" data-id="{{ manview.id }}">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-info">
+            <p>No products are expiring soon.</p>
+        </div>
+        {% endif %}
+
+        <!-- Modal for Delete Confirmation -->
+        <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to delete this product? This action cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <a id="confirmDeleteBtn" href="#" class="btn btn-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script>
+        // JavaScript to dynamically set the delete URL for the modal
+        $('#deleteModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var productId = button.data('id'); // Extract product ID from data-* attributes
+            var modal = $(this);
+            var deleteUrl = '/man_deleteproduct/' + productId + '/'; // Construct the delete URL
+            
+            modal.find('#confirmDeleteBtn').attr('href', deleteUrl); // Set the action for the delete button
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stockify| Edit Profile</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+  <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+  <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+  <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+  <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+  <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+  <link rel="shortcut icon" href="{% static 'assets\img\logo\logo2.png' %}" type="image/x-icon">
+
+  <style>
+    .profile-pic-container {
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ddd;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.1);
+      box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .upload-btn-wrapper {
+      position: relative;
+      margin-top: 15px;
+    }
+
+    .upload-btn-wrapper .btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .upload-btn-wrapper input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    #profile-pic-preview {
+      display: block;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar Section -->
+  <div class="page-header">
+    <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+      <div class="container">
+        <a href="/staff_index/" class="navbar-brand">
+          <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarcollapse">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle d-flex align-items-center" href="javascript:void(0)" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <div class="avatar-header mr-2">
+                  <img src="{{ edit.profilepic.url }}" class="rounded-circle" style="width:40px; height:40px;">
+                </div>
+                <h6 class="mb-0">{{ edit.firstname }}</h6>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Banner Section -->
+  <div id="page-content" class="page-content">
+    <div class="banner">
+      <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('{% static "assets/img/bg-header.jpg" %}');">
+        <div class="container">
+          <h1 class="pt-5">Edit Profile</h1>
+          <p class="lead">Make changes to your account</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit User Account Section -->
+    <section id="checkout">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xs-12 col-sm-6">
+            <h5 class="mb-3">EDIT ACCOUNT DETAILS</h5>
+            <form action="" method="post" enctype="multipart/form-data" id="registrationForm">
+              {% csrf_token %}
+              <fieldset id="account-info">
+                <div class="form-group text-center">
+                  <label for="profilepic">Profile Picture</label><br>
+                  <div class="profile-pic-container">
+                    {% if edit.profilepic %}
+                      <img id="profile-pic-preview" src="{{ edit.profilepic.url }}" class="profile-pic" alt="Profile Picture">
+                    {% else %}
+                      <img id="profile-pic-preview" src="{% static 'assets/img/default-avatar.png' %}" class="profile-pic" alt="Default Avatar">
+                    {% endif %}
+                    <div class="upload-btn-wrapper">
+                      <button class="btn">Change Picture</button>
+                      <input type="file" id="profilepic" name="profilepic" accept="image/*" onchange="previewProfilePic(this);">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col">
+                    <label for="firstname">First Name</label>
+                    <input id="firstname" class="form-control" type="text" name="firstname" required pattern="[A-Za-z\s]+" title="Name should only contain letters and spaces" value="{{ edit.firstname }}" required>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col">
+                    <label for="address">Address</label>
+                    <input id="address" class="form-control" type="text" name="address" value="{{ edit.address }}" required>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col">
+                    <label for="age">Age</label>
+                    <input id="age" class="form-control" type="number" name="age" value="{{ edit.age }}" required>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col">
+                      <label for="gender">Gender</label>
+                      <select id="gender" class="form-control" name="gender" required>
+                          <option value="Male" {% if edit.gender == 'Male' %}selected{% endif %}>Male</option>
+                          <option value="Female" {% if edit.gender == 'Female' %}selected{% endif %}>Female</option>
+                          <option value="Other" {% if edit.gender == 'Other' %}selected{% endif %}>Other</option>
+                      </select>
+                  </div>
+              </div>
+              
+                <div class="form-group row">
+                  <div class="col">
+                    <label for="email">Email</label>
+                    <input id="email" class="form-control" type="email" name="email" value="{{ edit.email }}" required readonly>
+                  </div>
+                  <div class="col">
+                    <label for="phone">Phone</label>
+                    <input id="phone" class="form-control" type="tel" name="phone" pattern="^\d{10}$" title="Phone number must be 10 digits" value="{{ edit.phone }}" required>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col">
+                    <label for="password">Password</label>
+                    <input id="password" class="form-control" type="text" name="password" value="{{ edit.password }}" required>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Save and Reset Buttons -->
+              <div class="form-group text-center">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>About</h5>
+          <p>The Low Stock Alert System helps supermarkets manage inventory efficiently. With real-time alerts, expiry management, and QR code scanning, it makes shopping and stock control easier for both customers and staff.</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918137875575"> +918137875575</a></li>
+            <li><a href="mailto:stockify404@gmail.com">support@stockify.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center">&copy; 2025 Stockify | All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'assets/packages/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'assets/packages/bootstrap/bootstrap.bundle.js' %}"></script>
+  <script>
+    function previewProfilePic(input) {
+      if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('profile-pic-preview').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
+</body>
+</html>

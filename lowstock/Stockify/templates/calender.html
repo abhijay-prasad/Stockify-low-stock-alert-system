@@ -1,0 +1,281 @@
+{% extends 'admin_dashboard.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-controls button {
+            padding: 10px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .day {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .day.today {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .day .add-event {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            font-size: 12px;
+            color: #4CAF50;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-header {
+            margin-bottom: 10px;
+        }
+
+        .modal input, .modal textarea, .modal select {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .modal button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .info-bar {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <br><br><br><br>
+    <div class="header">
+        <h1>Calendar</h1>
+    </div>
+
+    <div class="container">
+        <div class="calendar-controls">
+            <button onclick="changeMonth(-1)">&lt; Prev</button>
+            <div id="currentMonth"></div>
+            <button onclick="goToToday()">Today</button>
+            <button onclick="changeMonth(1)">Next &gt;</button>
+        </div>
+        <div class="info-bar" id="infoBar"></div>
+        <div class="calendar" id="calendar"></div>
+    </div>
+
+    <div class="modal" id="eventModal">
+        <div class="modal-header">
+            <h3>Add Event</h3>
+        </div>
+        <input type="text" id="eventTitle" placeholder="Event Title">
+        <textarea id="eventDescription" placeholder="Event Description"></textarea>
+        <select id="eventType">
+            <option value="Event">Event</option>
+            <option value="Shop Leave">Shop Leave</option>
+        </select>
+        <button onclick="saveEvent()">Save Event</button>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeModal()"></div>
+
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const calendarElement = document.getElementById('calendar');
+        const modal = document.getElementById('eventModal');
+        const overlay = document.getElementById('overlay');
+        const infoBar = document.getElementById('infoBar');
+        const currentMonthElement = document.getElementById('currentMonth');
+        let currentDay;
+        let currentDate = new Date();
+        const events = {};
+
+        function createCalendar() {
+            calendarElement.innerHTML = '';
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const firstDayIndex = new Date(year, month, 1).getDay();
+
+            currentMonthElement.innerText = `${monthNames[month]} ${year}`;
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDiv = document.createElement('div');
+                calendarElement.appendChild(emptyDiv);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day';
+                dayDiv.innerText = day;
+
+                if (
+                    day === new Date().getDate() &&
+                    month === new Date().getMonth() &&
+                    year === new Date().getFullYear()
+                ) {
+                    dayDiv.classList.add('today');
+                }
+
+                const addEventButton = document.createElement('span');
+                addEventButton.className = 'add-event';
+                addEventButton.innerText = '+';
+                addEventButton.onclick = () => openModal(day);
+
+                dayDiv.appendChild(addEventButton);
+
+                if (events[`${year}-${month + 1}-${day}`]) {
+                    const eventMarker = document.createElement('div');
+                    eventMarker.innerText = `${events[`${year}-${month + 1}-${day}`].title} (${events[`${year}-${month + 1}-${day}`].type})`;
+                    eventMarker.style.background = '#ffecb3';
+                    eventMarker.style.padding = '5px';
+                    eventMarker.style.borderRadius = '5px';
+                    eventMarker.style.marginTop = '5px';
+                    dayDiv.appendChild(eventMarker);
+                }
+
+                calendarElement.appendChild(dayDiv);
+            }
+        }
+
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            createCalendar();
+        }
+
+        function goToToday() {
+            currentDate = new Date();
+            createCalendar();
+        }
+
+        function openModal(day) {
+            currentDay = day;
+            modal.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        function saveEvent() {
+            const title = document.getElementById('eventTitle').value;
+            const description = document.getElementById('eventDescription').value;
+            const type = document.getElementById('eventType').value;
+
+            if (title && description) {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth() + 1; // Month is zero-based
+                const key = `${year}-${month}-${currentDay}`;
+                
+                events[key] = {
+                    title: title,
+                    description: description,
+                    type: type
+                };
+
+                alert(`Event added for Day ${currentDay}:\nTitle: ${title}\nType: ${type}\nDescription: ${description}`);
+                closeModal();
+                createCalendar();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        createCalendar();
+    </script>
+</body>
+</html>
+{% endblock %}

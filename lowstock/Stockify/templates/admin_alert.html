@@ -1,0 +1,117 @@
+{% extends 'admin_dashboard.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Product Alerts</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets/img/logo/logo2.png' %}" type="image/x-icon">
+
+    <style>
+        .btn-action {
+            margin-right: 5px;
+        }
+        .modal-body img {
+            max-width: 100%;
+            height: auto;
+        }
+        .table img {
+            transition: transform 0.3s ease-in-out;
+        }
+        .table img:hover {
+            transform: scale(1.2);
+            z-index: 1;
+        }
+        .alert-section {
+            margin-top: 40px;
+        }
+        .table th, .table td {
+            padding: 12px;
+            text-align: left;
+        }
+        .table-bordered {
+            border: 1px solid #ddd;
+        }
+        .table th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5 pt-5">
+        <br><br>
+        <h1 class="text-center mb-4">Admin Product Alerts</h1>
+
+        <!-- Low Stock Alerts -->
+        <div class="alert-section">
+            <h2>Low Stock Products</h2>
+            {% if low_stock_products %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Low Stock Threshold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in low_stock_products %}
+                    <tr>
+                        <td>{{ product.product_name }}</td>
+                        <td>{{ product.category }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>{{ product.low_stock_threshold }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No products with low stock.</p>
+            {% endif %}
+        </div>
+
+        <!-- Expiring Products Alerts -->
+        <div class="alert-section">
+            <h2>Expiring Products</h2>
+            {% if expiring_products %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Expiry Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in expiring_products %}
+                    <tr>
+                        <td>{{ product.product_name }}</td>
+                        <td>{{ product.category }}</td>
+                        <td>{{ product.expire_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No products expiring soon.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify. All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+</body>
+</html>
+{% endblock %}

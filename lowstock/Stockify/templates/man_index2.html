@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stockify | Supermarket </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets\img\logo\logo2.png' %}" type="image/x-icon">
+
+<style>
+    .copyright {
+    text-align: center; /* or left/right as desired */
+    margin: 20px 0; /* Optional: Adds spacing above and below the text */
+}
+
+</style>
+</head>
+<body>
+    <div class="page-header">
+        <!--=============== Navbar ===============-->
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <!-- Navbar Brand -->
+                <a href="/man_index2/" class="navbar-brand">
+                    <img src="{% static 'assets\img\logo\logo.png' %}" alt="">
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarcollapse">
+                    <!-- Navbar Menu -->
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="javascript:void(0)" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <div class="avatar-header"><img src="{% static 'assets/img/logo/avatar.png' %}"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="/manager_profile/">Profile</a>
+                                <a class="dropdown-item" href="{% url 'manager_logout' %}">Logout</a>
+                            </div>
+                          </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </div>
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-video text-center bg-dark mb-0 rounded-0">
+                <video width="100%" preload="auto" loop autoplay muted>
+                    <source src='{% static "assets/media/explore1.mp4" %}' type='video/mp4' />
+                    <source src='{% static "assets/media/explore.webm" %}' type='video/webm' />
+                </video>
+                <div class="container">
+                    <h1 class="pt-5">
+                        Save time and leave the<br>
+                        groceries to us.
+                    </h1>
+                    <p class="lead">
+                        Always Fresh Everyday.
+                    </p>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card border-0 text-center">
+                                <div class="card-icon">
+                                    <div class="card-icon-i">
+                                        <i class="fa fa-box"></i> <!-- Updated icon for inventory management -->
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        Manage Inventory
+                                    </h4>
+                                    <p class="card-text">
+                                        As a manager, you can view real-time stock levels, set low stock alerts, and adjust inventory thresholds to maintain optimal stock levels, ensuring your store is always prepared for demand.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card border-0 text-center">
+                                <div class="card-icon">
+                                    <div class="card-icon-i">
+                                        <i class="fa fa-exclamation-circle"></i> <!-- Updated icon for expiry monitoring -->
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        Expiry Management
+                                    </h4>
+                                    <p class="card-text">
+                                        You will receive alerts when products are approaching their expiry dates, allowing you to take timely action, such as removing expired items and preventing potential stock losses.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card border-0 text-center">
+                                <div class="card-icon">
+                                    <div class="card-icon-i">
+                                        <i class="fa fa-chart-bar"></i> <!-- Updated icon for stock monitoring -->
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        Stock Monitoring
+                                    </h4>
+                                    <p class="card-text">
+                                        Monitor stock levels and track product categories efficiently. Receive real-time alerts for low stock or products approaching expiry, enabling you to make informed decisions on stock replenishment.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="why">
+                <div class="container">
+                    <div class="col-md-12 mt-5 text-center">
+                        <a href="/man_dash" class="btn btn-primary btn-lg">DASHBOARD</a>
+                    </div>
+                </div>
+        </section>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About</h5>
+                    <p>As a manager, this system helps you monitor inventory levels, receive low stock and expiry alerts, and make informed decisions to keep your store’s stock at optimal levels. Stay ahead with real-time updates and efficient stock management.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li>
+                            <a href="tel:+918137875575"><i class="fa fa-phone"></i> 8137875575</a>
+                        </li>
+                        <li>
+                            <a href="mailto:muhammedrashid303@gmail.com"><i class="fa fa-envelope"></i> muhammedrashid303@gmail.com</a>
+                        </li>
+                    </ul>
+    
+                    <h5>Follow Us</h5>
+                    <ul class="social">
+                        <li>
+                            <a href="https://www.instagram.com/seethal_.___?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/arj.un_n/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_shabeeb_tk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright" style="text-align: center;">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+    
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.'%}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>

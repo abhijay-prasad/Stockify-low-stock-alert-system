@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stockify | Manager Login</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}"  rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets\img\logo\logo2.png' %}" type="image/x-icon">
+</head>
+<body>
+    <div class="page-header">
+        <!--=============== Navbar ===============-->
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <!-- Navbar Brand -->
+                <a href="/" class="navbar-brand">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-bg text-center rounded-0"style="background-image: url('{% static "assets/img/bg-header.jpg" %}');">
+                <div class="container">
+                    <h1 class="pt-5">
+                        Login Page
+                    </h1>
+                    <p class="lead">
+                        Save time and leave the groceries to us.
+                    </p>
+
+                    <div class="card card-login mb-5">
+                        <div class="card-body">
+                            <form class="form-horizontal" method="post">
+                                {% csrf_token %}
+                                {% if msg %}
+                                <p>{{ msg }}</p>
+                                {% endif %}
+                                <div class="form-group row mt-3">
+                                    <div class="col-md-12">
+                                        <input class="form-control" type="email" name="email" required="" placeholder="Email">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <input class="form-control" type="password" name="password" required="" placeholder="Password">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-12 d-flex justify-content-between align-items-center">
+                                        <div class="checkbox">
+                                            <input id="checkbox0" type="checkbox" name="remember">
+                                            <label for="checkbox0" class="mb-0"> Remember Me? </label>
+                                        </div>
+                                        <a href="/manager_login/" class="text-light"><i class="fa fa-bell"></i> Forgot password?</a>
+                                    </div>
+                                </div>
+                                <div class="form-group row text-center mt-4">
+                                    <div class="col-md-12">
+                                        <button type="submit" class="btn btn-primary btn-block text-uppercase">Log In</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About</h5>
+                    <p>As a manager, this system helps you monitor inventory levels, receive low stock and expiry alerts, and make informed decisions to keep your store’s stock at optimal levels. Stay ahead with real-time updates and efficient stock management.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <ul>
+                        <li>
+                            <a href="/about/">About</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                     <h5>Contact</h5>
+                     <ul>
+                        <li>
+                            <a href="tel:+918137875575"><i class="fa fa-phone"></i> 8137875575</a>
+                        </li>
+                        <li>
+                            <a href="mailto:stockify404@gmail.com"><i class="fa fa-envelope"></i> support@stockify.com</a>
+                        </li>
+                     </ul>
+
+                     <h5>Follow Us</h5>
+                     <ul class="social">
+                        <li>
+                            <a href="https://www.instagram.com/seethal_.___?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/arj.un_n/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_shabeeb_tk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </li>
+                     </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright" style="text-align: center;">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>

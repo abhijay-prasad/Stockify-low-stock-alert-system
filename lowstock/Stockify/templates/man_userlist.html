@@ -1,0 +1,316 @@
+{% extends 'manager_dash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User List</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #343a40;
+            margin-top: 20px;
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table, th, td {
+            border: 1px solid #e0e0e0;
+        }
+
+        th {
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1em;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #007bff;
+        }
+
+        /* Button Styles */
+        button {
+            background-color:rgb(234, 78, 78);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+            font-size: 1em;
+        }
+
+        .activate {
+            background-color: #28a745;
+        }
+
+        .activate:hover {
+            background-color: #218838;
+        }
+
+        .deactivate {
+            background-color: #ff4757;
+        }
+
+        .deactivate:hover {
+            background-color: #e74c3c;
+        }
+
+        button a {
+            text-decoration: none;
+            color: red;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                width: 100%;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            th, td {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 40%;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            font-size: 1.5em;
+            font-weight: 600;
+            text-align: center;
+            color: #007bff;
+        }
+
+        .modal-body {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 2em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+            text-decoration: none;
+        }
+
+        .btn-danger {
+            background-color: #ff4757;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-danger:hover {
+            background-color: #e74c3c;
+        }
+
+        .btn-cancel {
+            background-color: #28a745;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-cancel:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<br><br><br><br>
+<body>
+    <h1><u>User List</u></h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Staff Name</th>
+                <th>Address</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Profile Picture</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.firstname }}</td>
+                <td>{{ user.address }}</td>
+                <td>{{ user.age }}</td>
+                <td>{{ user.gender }}</td>
+                <td>{{ user.phone }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.password }}</td>
+                <td>
+                    {% if user.profilepic %}
+                        <img src="{{ user.profilepic.url }}" alt="Profile Picture">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                <td>
+                    <!-- DELETE Button -->
+                    <button onclick="openDeleteModal('{{ user.firstname }}', '{{ user.id }}')">DELETE</button>
+
+                    <!-- Form to toggle active status -->
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="user_id" value="{{ user.id }}">
+                        <button type="submit" name="toggle_status" 
+                            class="{% if user.is_active %}deactivate{% else %}activate{% endif %}">
+                            {% if user.is_active %}Deactivate{% else %}Activate{% endif %}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <button style="background-color: #28a745; padding: 10px 20px; border-radius: 5px;">
+            <a href="/register/" style="color: white; text-decoration: none; font-size: 1em;">
+                Register Staff
+            </a>
+        </button>
+    </div>
+
+    <!-- Modal for Confirm Delete -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>Confirm Deletion</h2>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the user <strong id="userName"></strong>?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmDeleteBtn" class="btn-danger">Delete</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script>
+        var deleteUrl = "";
+        var userName = "";
+
+        function openDeleteModal(name, userId) {
+            userName = name;
+            deleteUrl = "/delete_user/" + userId + "/";
+
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('deleteModal').style.display = "block";
+
+            // Confirm Delete action
+            document.getElementById('confirmDeleteBtn').onclick = function() {
+                window.location.href = deleteUrl;
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('deleteModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('deleteModal')) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
+{% endblock %}

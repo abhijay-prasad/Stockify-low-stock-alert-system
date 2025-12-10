@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stockify | Privacy Policy</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'asset/images/logos/logo2.png' %}" />
+
+</head>
+<body>
+    <div class="page-header">
+        <!--=============== Navbar ===============-->
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <!-- Navbar Brand -->
+                <a href="/cust_main/" class="navbar-brand">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('{% static 'assets/img/bg-header.jpg' %}');">
+                <div class="container">
+                    <h1 class="pt-5">
+                        Privacy Policy
+                    </h1>
+                    <p class="lead">
+                        Your privacy is important to us. Please read our privacy policy carefully.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <section id="privacy-policy">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>Introduction</h4>
+                        <p>At Stockify, we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, and protect your personal data when you use our services.</p>
+
+                        <h4>1. Information We Collect</h4>
+                        <p>We collect the following personal information when you use Stockify:</p>
+                        <ul>
+                            <li>Your name</li>
+                            <li>Your phone number</li>
+                        </ul>
+                        <p>We do not collect any other personal data such as email addresses, physical addresses, or payment information, as Stockify operates for in-store purchases only.</p>
+
+                        <h4>2. Camera Permission for QR Code Scanning</h4>
+                        <p>In order to provide the QR code scanning functionality, Stockify requests access to your device's camera. This permission is solely for the purpose of scanning QR codes on products in-store to provide you with additional product details. We do not store or use your camera data for any other purpose.</p>
+                        <p>We do not access any other camera features and will not record or store any video or image data from your device.</p>
+
+                        <h4>3. How We Use Your Information</h4>
+                        <p>Your personal information is used solely to log you into Stockify and to provide you with access to the store's products. We do not use your information for marketing purposes or share it with third parties.</p>
+
+                        <h4>4. Data Security</h4>
+                        <p>We take your privacy seriously and implement reasonable security measures to protect your personal information from unauthorized access, alteration, or destruction.</p>
+
+                        <h4>5. How We Protect Your Information</h4>
+                        <p>We use secure encryption methods to store and process your personal data. Only authorized personnel have access to this information, and we ensure that it is handled responsibly.</p>
+
+                        <h4>6. Sharing Your Information</h4>
+                        <p>Stockify does not share or sell your personal information to third parties. We do not use or store any data related to transactions as there is no online purchase system in place.</p>
+
+                        <h4>7. Your Rights</h4>
+                        <p>You have the right to access, update, or delete your personal information at any time. If you wish to make any changes to your personal information, please contact us through the contact page on our website.</p>
+
+                        <h4>8. Changes to This Privacy Policy</h4>
+                        <p>Stockify may update this Privacy Policy from time to time. We will notify you of any changes by posting the updated policy on this page. It is recommended to review this policy periodically to stay informed about how we are protecting your data.</p>
+
+                        <h4>9. Contact Us</h4>
+                        <p>If you have any questions or concerns regarding our Privacy Policy or how we handle your personal information, please contact us at <a href="mailto:stockify404@gmail.com">support@stockify.com</a> or visit our <a href="{% url 'contact' %}">Contact Page</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About Stockify</h5>
+                    <p>Stockify is an intelligent inventory management system designed to optimize stock levels, reduce wastage, and provide businesses with real-time insights into their inventory. It's easy to use and built to enhance the customer shopping experience.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <ul>
+                        <li><a href="/cust_about/">About</a></li>
+                        <li><a href="/how/">How it works</a></li>
+                        <li><a href="/contact/">Contact Us</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="/terms/">Terms</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li>
+                            <a href="tel:+918137875575"><i class="fa fa-phone"></i> 8137875575</a>
+                        </li>
+                        <li>
+                            <a href="mailto:stockify404@gmail.com"><i class="fa fa-envelope"></i> support@stockify.com</a>
+                        </li>
+                    </ul>
+                    <h5>Follow Us</h5>
+                    <ul class="social">
+                        <li>
+                            <a href="https://www.instagram.com/seethal_.___?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/arj.un_n/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_shabeeb_tk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>

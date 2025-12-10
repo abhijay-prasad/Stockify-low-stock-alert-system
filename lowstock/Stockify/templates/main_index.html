@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stockify | Low Stock Alert System</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets\img\logo\logo2.png' %}" type="image/x-icon">
+
+<style>
+    .copyright {
+        text-align: center; /* or left/right as desired */
+        margin: 20px 0; /* Optional: Adds spacing above and below the text */
+    }
+</style>
+</head>
+<body>
+    <div class="page-header">
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <a href="/" class="navbar-brand">
+                    <img src="{% static 'assets\img\logo\logo.png' %}" alt="">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-video text-center bg-dark mb-0 rounded-0">
+                <video width="100%" preload="auto" loop autoplay muted>
+                    <source src='{% static "assets/media/explore1.mp4" %}' type='video/mp4' />
+                    <source src='{% static "assets/media/explore.webm" %}' type='video/webm' />
+                </video>
+                <div class="container">
+                    <h1 class="pt-5">
+                        Save time and leave the<br>
+                        groceries to us.
+                    </h1>
+                    <p class="lead">
+                        Always Fresh Everyday.
+                    </p>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card border-0 text-center">
+                                <div class="card-icon">
+                                    <div class="card-icon-i">
+                                        <i class="fa fa-cogs"></i>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        Manage Low Stock Alerts
+                                    </h4>
+                                    <p class="card-text">
+                                        Automatically receive alerts when stock is low to prevent shortages and maintain inventory balance.
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 text-center">
+                                <div class="card-icon">
+                                    <div class="card-icon-i">
+                                        <i class="fa fa-calendar-check"></i>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        Expiry Date Management
+                                    </h4>
+                                    <p class="card-text">
+                                        Keep track of product expiry dates to minimize waste and improve stock turnover.
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 text-center">
+                                <div class="card-icon">
+                                    <div class="card-icon-i">
+                                        <i class="fa fa-qrcode"></i>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        QR Code Scanning
+                                    </h4>
+                                    <p class="card-text">
+                                        Scan product QR codes for quick access to detailed product information and availability.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="why">
+            <h2 class="title">Welcome to Stockify</h2>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 mt-5 text-center">
+                        <div class="dropdown">
+                            <button class="btn btn-primary btn-lg dropdown-toggle" type="button" id="loginDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                LOGIN AS
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="loginDropdown">
+                                <a class="dropdown-item" href="{% if request.session.is_admin_logged_in %}/admin_dash/{% else %}/admin_log/{% endif %}">
+                                    Admin
+                                </a>
+                                <a class="dropdown-item" href="{% if request.session.manager_email %}/man_index2{% else %}/manager_login/{% endif %}">Manager</a>
+                                <a class="dropdown-item" href="{% if request.session.staff_email %}/staff_index{% else %}/login{% endif %}">Staff</a>
+                                <a class="dropdown-item" href="{% if request.session.phone %}/cust_main{% else %}/cust_login/{% endif %}">Customer</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        <section id="categories" class="pb-0 gray-bg">
+            <h2 class="title">Categories</h2>
+            <div class="landing-categories owl-carousel">
+                <div class="item">
+                    <div class="card rounded-0 border-0 text-center">
+                        <img src='{% static "assets/img/vegetables.jpg" %}'>
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                            <a href="/" class="btn btn-primary btn-lg">Vegetables</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="card rounded-0 border-0 text-center">
+                        <img src='{% static "assets/img/fruits.jpg" %}'>
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                            <a href="/" class="btn btn-primary btn-lg">Fruits</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="card rounded-0 border-0 text-center">
+                        <img src='{% static "assets/img/chocolate.jpg" %}'>
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                            <a href="/" class="btn btn-primary btn-lg">Chocolates</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="card rounded-0 border-0 text-center">
+                        <img src='{% static "assets/img/sweet.jpg" %}'>
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                            <a href="/" class="btn btn-primary btn-lg">Sweets</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="card rounded-0 border-0 text-center">
+                        <img src='{% static "assets/img/frozen.jpg" %}'>
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                            <a href="/" class="btn btn-primary btn-lg">Frozen Foods</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="card rounded-0 border-0 text-center">
+                        <img src='{% static "assets/img/package.jpg" %}'>
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                            <a href="/" class="btn btn-primary btn-lg">Package</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About</h5>
+                    <p>The Low Stock Alert System helps supermarkets manage inventory efficiently. With real-time alerts, expiry management, and QR code scanning, it makes shopping and stock control easier for both customers and staff.</p>
+                </div>                
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <ul>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/how/">How it works</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li>
+                            <a href="tel:+9186006226254"><i class="fa fa-phone"></i> 8606226254</a>
+                        </li>
+                        <li>
+                            <a href="mailto:stockify404@gmail.com"><i class="fa fa-envelope"></i> stockify404@gmail.com</a>
+                        </li>
+                    </ul>
+    
+                    <h5>Follow Us</h5>
+                    <ul class="social">
+                        <li>
+                            <a href="https://www.instagram.com/seethal_.___?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/arj.un_n/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_shabeeb_tk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright" style="text-align: center;">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+    
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.'%}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>

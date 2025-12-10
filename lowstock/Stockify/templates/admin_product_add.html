@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Stockify | Add Product</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" href="{% static 'assets/img/logo/logo2.png' %}" type="image/x-icon">
+
+</head>
+<body>
+    <!-- Admin Navigation Bar -->
+    <div class="page-header">
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent">
+            <div class="container">
+                <a href="/admin_dashboard/" class="navbar-brand">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="Stockify">
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center mb-4">Add Product</h1>
+        <div class="card">
+            <div class="card-body">
+                <form class="form-horizontal" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if error_message %}
+                    <div class="alert alert-danger">
+                    {{ error_message }}
+                    </div>
+                    {% endif %}
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" class="form-control" id="productName" name="product_name" placeholder="Enter product name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock">Product Stock</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="stock" name="stock" placeholder="Enter product stock" min="0" step="any" required>
+                            <div class="input-group-append">
+                                <select class="form-control" id="stock_unit" name="stock_unit" required>
+                                    <option value="quantity">Quantity</option>
+                                    <option value="kilograms">Kilograms</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>                    
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" name="category" id="category" class="form-control" placeholder="Enter Category" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price</label>
+                        <input type="number" class="form-control" id="price" name="price" placeholder="Enter price" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" class="form-control" id="description" name="description" placeholder="Add a description" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expire_date">Expire Date</label>
+                        <input type="date" class="form-control" id="expire_date" name="expire_date" placeholder="Product Expiry" min="{{ today }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="low_stock_threshold">Low Stock Threshold</label>
+                        <input type="number" class="form-control" id="low_stock_threshold" name="low_stock_threshold" min="1" required>
+                    </div>                    
+                    <div class="form-group">
+                        <label for="image">Product Image</label>
+                        <input type="file" class="form-control" id="product_image" name="product_image" accept="image/*" required>
+                    </div>
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-primary btn-block text-uppercase">Add Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Footer -->
+    <footer class="text-center mt-5">
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const stockUnitSelect = document.getElementById("stock_unit");
+            const stockInput = document.getElementById("stock");
+    
+            // Set the default unit to "Quantity"
+            if (stockUnitSelect.value === "kilograms") {
+                stockInput.placeholder = "Enter stock in kilograms";
+            }
+    
+            // Event listener to change the placeholder based on selected unit
+            stockUnitSelect.addEventListener("change", function() {
+                if (stockUnitSelect.value === "kilograms") {
+                    stockInput.placeholder = "Enter stock in kilograms";
+                } else {
+                    stockInput.placeholder = "Enter stock in quantity";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

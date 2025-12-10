@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | Stockify</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/sb-bistro/sb-bistro.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'assets/fonts/font-awesome/font-awesome.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/o2system-ui/o2system-ui.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/owl-carousel/owl-carousel.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/cloudzoom/cloudzoom.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/thumbelina/thumbelina.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.css' %}">
+    <link rel="stylesheet" type="text/css" media="all" href="{% static 'assets/css/theme.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'asset/images/logos/logo2.png' %}" />
+
+</head>
+<body>
+    <div class="page-header">
+        <!--=============== Navbar ===============-->
+        <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+            <div class="container">
+                <!-- Navbar Brand -->
+                <a href="/" class="navbar-brand">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="page-content" class="page-content">
+        <div class="banner">
+            <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('{% static 'assets/img/bg-header.jpg' %}');">
+                <div class="container">
+                    <h1 class="pt-5">How It Works</h1>
+                    <p class="lead">A step-by-step guide to using Stockify for a smooth in-store shopping experience.</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="how-it-works">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>1. Login or Register</h4>
+                        <p>To start using Stockify, simply log in using your name and phone number. If you're a new customer, don't worry! You can easily create an account with just a few simple details.</p>
+
+                        <h4>2. Scan QR Codes</h4>
+                        <p>Once logged in, you can use your phone to scan product QR codes in-store. These codes will provide you with detailed information about the product, including its price, description, and stock availability.</p>
+
+                        <h4>3. Browse Products</h4>
+                        <p>After scanning the QR code, you can browse a variety of products available in the store. You can add items to your cart by simply tapping the "Add to Cart" button available on the product page.</p>
+
+                        <h4>4. Add Products to Cart</h4>
+                        <p>Stockify allows you to easily add products to your cart after scanning the QR code. Once the products are in your cart, you can review your selections and proceed to checkout.</p>
+
+                        <h4>5. Proceed to Checkout</h4>
+                        <p>When you're ready to purchase, go to your cart, review your selected products, and proceed to checkout. You can complete the purchase with the cashier in the store.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section for Images -->
+        <section id="how-it-works-gallery" style="padding-top: 50px; padding-bottom: 50px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="{% static 'assets/img/how_login.png' %}" class="img-fluid" alt="Login or Register">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="{% static 'assets/img/qr_scan.png' %}" class="img-fluid" alt="QR Code Scanning">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="{% static 'assets/img/product_details.png' %}" class="img-fluid" alt="Browse Products">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About Stockify</h5>
+                    <p>Stockify is an advanced inventory management system designed to optimize stock levels, reduce wastage, and improve the customer shopping experience. It allows you to track stock, expiry dates, and more in real-time.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <ul>
+                        <li><a href="/cust_about/">About</a></li>
+                        <li><a href="/how/">How it works</a></li>
+                        <li><a href="/contact/">Contact Us</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="/terms/">Terms</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="tel:+8137875575"><i class="fa fa-phone"></i> 8137875575</a></li>
+                        <li><a href="mailto:stockify404@gmail.com"><i class="fa fa-envelope"></i> stockify404@gmail.com</a></li>
+                    </ul>
+                    <h5>Follow Us</h5>
+                    <ul class="social">
+                        <li>
+                            <a href="https://www.instagram.com/seethal_.___?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/arj.un_n/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_shabeeb_tk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2025 Stockify | All rights reserved.</p>
+    </footer>
+
+    <script type="text/javascript" src="{% static 'assets/js/jquery.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery-migrate.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/libraries/popper.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap/bootstrap.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/o2system-ui/o2system-ui.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/owl-carousel/owl-carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/cloudzoom/cloudzoom.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/thumbelina/thumbelina.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/packages/bootstrap-touchspin/bootstrap-touchspin.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/theme.js' %}"></script>
+</body>
+</html>
